@@ -89,6 +89,13 @@ public class PartnerService {
         String nameKey = NameNormalizer.forCompare(newPartner.getName());
         String email = newPartner.getEmail() == null ? "" : newPartner.getEmail().trim();
 
+        // 규칙 2: 이메일이 같은 업체가 있으면 차단 (전체를 불러오지 않고 DB에서 바로 찾음)
+        if (!email.isEmpty()) {
+            partnerRepository.findFirstByEmailIgnoreCase(email).ifPresent(existing -> {
+                throw new IllegalStateException("이미 있는 업체입니다 (이메일 일치): " + existing.getName());
+            });
+        }
+
         for (Partner existing : partnerRepository.findAll()) {
             boolean sameName = NameNormalizer.forCompare(existing.getName()).equals(nameKey);
             String category = existing.getCategory() == null ? "" : existing.getCategory();
@@ -96,11 +103,6 @@ public class PartnerService {
             // 규칙 1: 구독취소·제외 업체와 업체명이 같으면 차단
             if (sameName && (category.equals("구독취소") || category.equals("제외"))) {
                 throw new IllegalStateException(category + " 업체라 등록할 수 없습니다: " + existing.getName());
-            }
-
-            // 규칙 2: 이메일이 같은 업체가 있으면 차단
-            if (!email.isEmpty() && email.equalsIgnoreCase(existing.getEmail())) {
-                throw new IllegalStateException("이미 있는 업체입니다 (이메일 일치): " + existing.getName());
             }
 
             // 규칙 3: 이메일이 없는데 업체명이 같으면 차단
