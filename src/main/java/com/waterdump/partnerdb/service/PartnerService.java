@@ -22,6 +22,7 @@ public class PartnerService {
     // 업체 등록
     public Long register(Partner partner) {
         partner.setName(NameNormalizer.tidy(partner.getName()));
+        partner.setNameKey(NameNormalizer.forCompare(partner.getName()));   // 비교용 이름 저장
         validateDuplicate(partner);                    // 중복 검증 (걸리면 여기서 멈춤)
         partner.setCreatedDate(LocalDate.now());      // 입력일 = 오늘
         if (partner.getSalesStatus() == null) {
@@ -52,6 +53,7 @@ public class PartnerService {
                 .orElseThrow(() -> new IllegalArgumentException("업체가 없습니다. id=" + id));
 
         partner.setName(NameNormalizer.tidy(form.getName()));
+        partner.setNameKey(NameNormalizer.forCompare(partner.getName()));
         partner.setEmail(form.getEmail());
         partner.setPhone(form.getPhone());
         partner.setMobile(form.getMobile());
@@ -84,6 +86,15 @@ public class PartnerService {
         partner.setSalesStatus("연락함");
     }
 
+    // 비교용 이름이 비어 있는 기존 업체 채우기 (nameKey 칸을 추가하기 전에 저장된 업체용)
+    public int fillMissingNameKeys() {
+        List<Partner> targets = partnerRepository.findByNameKeyIsNull();
+        for (Partner p : targets) {
+            p.setNameKey(NameNormalizer.forCompare(p.getName()));
+        }
+        return targets.size();
+    }
+
     // 중복 검증 (엑셀 매크로 규칙을 웹에 맞게 정리)
     private void validateDuplicate(Partner newPartner) {
         String nameKey = NameNormalizer.forCompare(newPartner.getName());
@@ -96,17 +107,17 @@ public class PartnerService {
             });
         }
 
-        for (Partner existing : partnerRepository.findAll()) {
-            boolean sameName = NameNormalizer.forCompare(existing.getName()).equals(nameKey);
+        // 비교용 이름이 같은 업체만 DB에서 바로 가져옴 (전체를 불러오지 않음)
+        for (Partner existing : partnerRepository.findByNameKey(nameKey)) {
             String category = existing.getCategory() == null ? "" : existing.getCategory();
 
             // 규칙 1: 구독취소·제외 업체와 업체명이 같으면 차단
-            if (sameName && (category.equals("구독취소") || category.equals("제외"))) {
+            if (category.equals("구독취소") || category.equals("제외")) {
                 throw new IllegalStateException(category + " 업체라 등록할 수 없습니다: " + existing.getName());
             }
 
             // 규칙 3: 이메일이 없는데 업체명이 같으면 차단
-            if (email.isEmpty() && sameName) {
+            if (email.isEmpty()) {
                 throw new IllegalStateException("이미 있는 업체입니다 (업체명 일치): " + existing.getName());
             }
         }

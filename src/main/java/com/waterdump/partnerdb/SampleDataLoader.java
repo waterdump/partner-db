@@ -18,6 +18,9 @@ public class SampleDataLoader implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+        // 기존 업체 중 비교용 이름이 비어 있는 곳 채우기
+        partnerService.fillMissingNameKeys();
+
         // 이미 업체가 있으면 넣지 않음 (실행할 때마다 중복으로 들어가는 것 방지)
         if (!partnerService.findPartners().isEmpty()) {
             return;

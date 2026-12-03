@@ -15,6 +15,7 @@ public class Partner {
     private Long id;
 
     private String name;          // 업체명
+    private String nameKey;       // 비교용 업체명 ((주)·공백 제거, 중복 검증용)
     private String email;         // 이메일
     private String phone;         // 전화번호
     private String mobile;        // 휴대전화
@@ -35,6 +36,14 @@ public class Partner {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getNameKey() {
+        return nameKey;
+    }
+
+    public void setNameKey(String nameKey) {
+        this.nameKey = nameKey;
     }
 
     public String getName() {

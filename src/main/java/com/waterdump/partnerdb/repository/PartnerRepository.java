@@ -11,6 +11,12 @@ public interface PartnerRepository extends JpaRepository<Partner, Long> {
 
     List<Partner> findByNameContaining(String keyword);
 
+    // 비교용 업체명이 같은 업체들 - 중복 검증용
+    List<Partner> findByNameKey(String nameKey);
+
+    // 비교용 업체명이 아직 비어 있는 업체들 - 기존 데이터 채우기용
+    List<Partner> findByNameKeyIsNull();
+
     // 이메일이 같은 업체 하나 (대소문자 무시) - 중복 검증용
     Optional<Partner> findFirstByEmailIgnoreCase(String email);
 
