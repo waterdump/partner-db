@@ -57,7 +57,7 @@
 
 ### 앞으로 할 것
 
-- [ ] H2 → MySQL 전환
+- [ ] H2 → MySQL 전환 (준비 완료: MySQL 드라이버와 `application-mysql.properties` 추가. 기본은 H2, `mysql` 프로필로 실행하면 MySQL 사용. 남은 일은 MySQL 설치 후 실제 연결 확인)
 
 ## 기술 스택
 
