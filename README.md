@@ -54,10 +54,11 @@
 - [x] 이메일 중복 검증: 전체 업체를 불러와 하나씩 비교하던 방식을 DB에서 바로 찾는 방식으로 변경 (대소문자 무시)
 - [x] 업체명 중복 검증: `(주)` · 공백을 지운 비교용 이름(`nameKey`)을 칸으로 저장해, 전체 업체를 불러오지 않고 DB에서 바로 찾도록 변경. 칸을 추가하기 전에 저장된 업체는 프로그램이 켜질 때 자동으로 채움
 - [x] 테스트 코드: 업체명 정리 규칙(`NameNormalizerTest`)과 중복 검증 규칙 5가지(`PartnerServiceTest`)를 자동으로 확인
+- [x] H2 → MySQL 전환: MySQL 드라이버와 `mysql` 프로필 설정을 추가해, 설정만 바꾸면 같은 코드가 MySQL로 동작하도록 함. 비밀번호는 설정 파일에 적지 않고 환경변수(`DB_PASSWORD`)로 받음
 
 ### 앞으로 할 것
 
-- [ ] H2 → MySQL 전환 (준비 완료: MySQL 드라이버와 `application-mysql.properties` 추가. 기본은 H2, `mysql` 프로필로 실행하면 MySQL 사용. 남은 일은 MySQL 설치 후 실제 연결 확인)
+- [ ] 서버 배포 (AWS)
 
 ## 기술 스택
 
@@ -65,7 +66,7 @@
 - Spring Boot 4.1
 - Spring Data JPA
 - Thymeleaf
-- H2 Database (MySQL로 전환 예정)
+- H2 Database (기본) / MySQL (`mysql` 프로필)
 - Gradle
 
 ## 구조
@@ -96,6 +97,14 @@ JDK 21이 필요합니다.
 실행 후 브라우저에서 `http://localhost:8080`에 접속하면 됩니다.
 
 DB 내용은 `http://localhost:8080/h2-console`에서 볼 수 있습니다. (JDBC URL: `jdbc:h2:~/partnerdb`, 사용자명: `sa`)
+
+### MySQL로 실행하기
+
+기본은 H2로 실행됩니다. MySQL로 실행하려면 `partnerdb` DB와 `partner` 사용자를 만든 뒤 아래처럼 실행합니다.
+
+```
+DB_PASSWORD='비밀번호' ./gradlew bootRun --args='--spring.profiles.active=mysql'
+```
 
 ## 데이터 안내
 
