@@ -111,3 +111,12 @@ DB_PASSWORD='비밀번호' ./gradlew bootRun --args='--spring.profiles.active=my
 ## 데이터 안내
 
 저장소에 들어 있는 업체는 모두 시연용 가짜 데이터입니다. 실제 회사 업체 데이터는 저장소에 올리지 않습니다.
+
+## 테스트 실행
+
+```bash
+./gradlew test
+```
+
+- NameNormalizerTest: 업체명 정리 규칙 확인
+- PartnerServiceTest: 중복 등록 차단 규칙 5가지 확인
