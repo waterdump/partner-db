@@ -60,7 +60,7 @@
 
 - [ ] 서버 배포 (AWS)
 
-설계하면서 내린 결정과 이유는 [설계 노트](docs/design-notes.md)에 정리했습니다.
+설계하면서 내린 결정과 이유는 [설계 노트](docs/design-notes.md)에, API 호출 예시는 [API 예시](docs/api-examples.md)에 정리했습니다.
 
 ## 기술 스택
 
