@@ -54,6 +54,7 @@
 - [x] 이메일 중복 검증: 전체 업체를 불러와 하나씩 비교하던 방식을 DB에서 바로 찾는 방식으로 변경 (대소문자 무시)
 - [x] 업체명 중복 검증: `(주)` · 공백을 지운 비교용 이름(`nameKey`)을 칸으로 저장해, 전체 업체를 불러오지 않고 DB에서 바로 찾도록 변경. 칸을 추가하기 전에 저장된 업체는 프로그램이 켜질 때 자동으로 채움
 - [x] 테스트 코드: 업체명 정리 규칙(`NameNormalizerTest`)과 중복 검증 규칙 5가지(`PartnerServiceTest`)를 자동으로 확인
+- [x] API 테스트: MockMvc로 조회 API 4가지(단건 조회, 휴대전화·주소 미노출, 없는 번호 404, 검색)를 자동으로 확인 (`PartnerApiControllerTest`)
 - [x] H2 → MySQL 전환: MySQL 드라이버와 `mysql` 프로필 설정을 추가해, 설정만 바꾸면 같은 코드가 MySQL로 동작하도록 함. 비밀번호는 설정 파일에 적지 않고 환경변수(`DB_PASSWORD`)로 받음
 
 ### 앞으로 할 것
@@ -120,3 +121,4 @@ DB_PASSWORD='비밀번호' ./gradlew bootRun --args='--spring.profiles.active=my
 
 - NameNormalizerTest: 업체명 정리 규칙 확인
 - PartnerServiceTest: 중복 등록 차단 규칙 5가지 확인
+- PartnerApiControllerTest: 조회 API 응답과 404 처리 확인
